@@ -2,7 +2,20 @@
 
 > **Or: How Three AI Agents (Astra, Fable, and Neon) Burned Hundreds of Dollars in Tokens Over Two Full Days to Reverse-Engineer a $36 MP3 Player So a 4-Year-Old Could Pick *Bluey* and *Frozen* Songs Without Learning to Read First.**
 
+![Kid OS Pixel-Exact Screenshots: Movies & Shows, Albums, Now Playing, and Live Search](assets/kidos-showcase.png)
+*Actual 240×320 RGB565 screens rendered directly from Kid OS's on-device `RTA4` artwork pack: Movies & Shows grid, Albums grid, Now Playing, and Netflix-style live Search with inline 32×32 covers.*
+
+## Try the Interactive Browser Mockup (Astra's Design Session)
+
+Before writing a single byte to NAND, **Astra** designed and iterated on the full UX in a standalone interactive HTML simulator of the physical M6 player (clickable face buttons, side volume/power/lock controls, 5 tabs, 1×1 zoom, search, sleep/power-off):
+
+- Open [`simulator/inline.html`](simulator/inline.html) directly in any browser (zero server, zero dependencies — self-contained with embedded artwork).
+- Edit [`simulator/player.html`](simulator/player.html) and rebuild against your own MP3 library with [`simulator/build.py`](simulator/build.py) (see [`simulator/README.md`](simulator/README.md)).
+
+### Custom System Menu Icon ("Kid OS")
+
 ![Kid OS System Menu Icon Preview](assets/kidos-icon-preview.png)
+*Unselected (left) and highlighted (right) 53×48 headphones + heart icon patched directly into the stock M6 system menu alongside the `"Kid OS"` label.*
 
 ## The Story
 
@@ -73,7 +86,18 @@ If you or your agents are hacking on an Actions ATJ2157 player, here are the har
 ├── README.md                  # You are here
 ├── WALKTHROUGH.md             # Full step-by-step guide (+ agent prompt) to build & flash your own M6
 ├── assets/
+│   ├── kidos-showcase.png     # 4-up pixel-exact Kid OS screenshot showcase
+│   ├── screen-shows-grid.png  # Movies & Shows 2x2 grid (240x320 @ 2x)
+│   ├── screen-albums-grid.png # Albums 2x2 grid (240x320 @ 2x)
+│   ├── screen-now-playing.png # Now Playing screen (240x320 @ 2x)
+│   ├── screen-search.png      # Netflix-style live Search screen (240x320 @ 2x)
 │   └── kidos-icon-preview.png # Custom headphones + heart Kid OS system menu icon
+├── simulator/
+│   ├── inline.html            # Standalone interactive M6 browser mockup (open directly in browser!)
+│   ├── player.html            # Design mockup source from Astra's design session
+│   ├── build.py               # Rebuilds M6.html / inline.html from your own MP3 library
+│   ├── test_power.mjs         # Power/sleep/lock UX test script
+│   └── README.md              # Full UX specification & simulator docs
 ├── firmware/
 │   ├── guest_kidos.h          # Shared state & 7-bank dispatch table
 │   ├── guest_kidos.c          # Bank 0: main event loop, grid nav, volume, Back guard
