@@ -1,0 +1,36 @@
+[
+  {
+    "usb_id": "10d6:1101",
+    "vendor": "M6",
+    "product": "HS USB FlashDisk",
+    "bcdDevice": "0100",
+    "interfaces": [
+      {
+        "bInterfaceClass": 8,
+        "bInterfaceSubClass": 5,
+        "bInterfaceProtocol": 80,
+        "bNumEndpoints": 2
+      }
+    ],
+    "logical_units": [
+      {
+        "media_bytes": [
+          66823651328
+        ],
+        "inquiry": {
+          "Vendor Identification": "M6 USB D",
+          "Product Identification": "ISK FOB 2.00",
+          "Product Revision Level": "2.00"
+        }
+      },
+      {
+        "media_bytes": [],
+        "inquiry": {
+          "Vendor Identification": "M6 USB D",
+          "Product Identification": "ISK FOB 2.00",
+          "Product Revision Level": "2.00"
+        }
+      }
+    ]
+  }
+]

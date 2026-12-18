@@ -1,0 +1,20 @@
+# Private device dumps, stock firmware binaries, and generated art packs
+backups/
+firmware/private/
+*.lfi
+*.bin
+*.art
+*.ART
+*.col
+*.COL
+*.mp3
+*.elf
+*.o
+*.log
+
+# Python & OS junk
+__pycache__/
+*.pyc
+.venv/
+.DS_Store
+._*
